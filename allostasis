@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>System Breach</title>
+<style>
+body{
+    margin:0;
+    background:black;
+    color:#00ff00;
+    font-family: monospace;
+    overflow:hidden;
+}
+.screen{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    text-align:center;
+}
+.box{
+    border:3px solid red;
+    padding:30px;
+    width:90%;
+    max-width:400px;
+    animation: shake 0.15s infinite;
+}
+@keyframes shake{
+    0%{transform:translate(0,0)}
+    25%{transform:translate(3px,2px)}
+    50%{transform:translate(-3px,2px)}
+    75%{transform:translate(2px,-3px)}
+    100%{transform:translate(0,0)}
+}
+.red{color:red;font-size:22px}
+.big{font-size:26px}
+.flash{
+    animation: flash 0.5s infinite;
+}
+@keyframes flash{
+    0%{background:black}
+    50%{background:#300}
+    100%{background:black}
+}
+</style>
+</head>
+<body class="flash">
+
+<div class="screen">
+<div class="box">
+    <div class="red">⚠️ SYSTEM ALERT ⚠️</div>
+    <p class="big">تم اختراق هاتفك</p>
+    <p id="msg">جاري تجاوز الحماية...</p>
+    <p id="load">0%</p>
+    <p id="timer"></p>
+</div>
+</div>
+
+<audio autoplay loop>
+  <source src="https://www.soundjay.com/button/beep-09.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let percent = 0;
+let countdown = 10;
+
+let load = document.getElementById("load");
+let msg = document.getElementById("msg");
+let timer = document.getElementById("timer");
+
+let texts = [
+ "الوصول للكاميرا...",
+ "نسخ الصور...",
+ "قراءة المحادثات...",
+ "سحب كلمات المرور...",
+ "رفع البيانات..."
+];
+
+let hack = setInterval(()=>{
+    percent += 4;
+    load.textContent = "تحميل البيانات: " + percent + "%";
+    msg.textContent = texts[Math.floor(Math.random()*texts.length)];
+
+    if(percent >= 80){
+        timer.textContent = "حذف البيانات خلال: " + countdown + " ثواني";
+        countdown--;
+    }
+
+    if(percent >= 100){
+        clearInterval(hack);
+        document.body.innerHTML = `
+        <div style="display:flex;justify-content:center;align-items:center;height:100vh;background:black;color:white;text-align:center;">
+            <div>
+                <h1>😂😂😂</h1>
+                <h2>المستشار مر من هنا </h2>
+                <p>ابلع يا قلبي هههه😎</p>
+                <p>مين قلبه وقع؟ 😈</p>
+            </div>
+        </div>
+        `;
+    }
+},300);
+</script>
+
+</body>
+</html>
